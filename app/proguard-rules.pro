@@ -1,0 +1,6 @@
+-keepattributes Signature,InnerClasses,EnclosingMethod
+-keep class cl.skinmarket.app.data.model.** { *; }
+-keep class cl.skinmarket.app.data.repository.DemoData { *; }
+-keep class cl.skinmarket.app.data.repository.DemoCredential { *; }
+-keep class cl.skinmarket.app.data.remote.** { *; }
+-keep class cl.skinmarket.app.data.model.** { *; }

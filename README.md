@@ -1,0 +1,99 @@
+# SkinMarket Pro Android
+
+## Demo sin servidor (modo predeterminado)
+
+Ejecuta el proyecto en Android Studio o instala el APK de la carpeta local `entrega` si tienes el paquete de evaluación. La app funciona sin Internet ni Docker. Incluye 24 skins e imágenes, registro e inicio de sesión local, carrito, compras, inventario y administración. Los cambios y la sesión se conservan en Room al cerrar la app.
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Cliente | cliente@skinmarket.cl | Cliente123 |
+| Administrador | admin@skinmarket.cl | Admin123 |
+
+También puedes usar los botones Cliente demo y Admin demo en Acceso. Cada cuenta empieza con 12.500 USD virtuales. El cliente solo compra y consulta sus datos; ADMIN gestiona productos y usuarios. Las validaciones y permisos se aplican en DemoMarketRepository, además de la interfaz. Las contraseñas locales se guardan como hashes PBKDF2 con sal, sin guardar el texto original. Usar únicamente datos de prueba.
+
+Aplicación Android nativa de SkinMarket con Kotlin, Jetpack Compose, Material 3, MVVM, StateFlow, Room y Retrofit. El modo demo tiene sus propias cuentas y compras. Desde Perfil > Ajustes avanzados puedes activar la conexión al backend Spring Boot y MySQL de la web. Las 24 skins de la demo incluyen sus imágenes.
+
+## Abrir y ejecutar
+
+1. Abrir esta carpeta en Android Studio y sincronizar Gradle. Usar JDK 21 o el JDK compatible de Android Studio; el código se compila para Java 17.
+2. Tener Android SDK 36 instalado. El dispositivo o emulador debe tener Android 8.0/API 26 o superior.
+3. Ejecutar la app con Run. El modo demo se abre por defecto.
+
+En Windows:
+
+```powershell
+.\gradlew.bat assembleDebug
+.\gradlew.bat installDebug
+.\gradlew.bat testDebugUnitTest
+```
+
+En Linux/macOS usar `./gradlew`. Android Studio crea `local.properties` con la ruta SDK de cada equipo. `local.properties.example` documenta la configuración de URL; no contiene claves ni contraseñas.
+
+## Instalar en un teléfono
+
+El comando `assembleDebug` genera `app/build/outputs/apk/debug/app-debug.apk`. Con depuración USB habilitada:
+
+```powershell
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Para el modo conectado, inicia el backend de SkinMarket con `docker compose up -d`. En Perfil > Ajustes avanzados configura `http://10.0.2.2:8080/api/v1/` en un emulador, o `http://127.0.0.1:8080/api/v1/` en un teléfono después de ejecutar `adb reverse tcp:8080 tcp:8080`. La compilación release exige HTTPS. Cambiar de modo descarta la sesión.
+
+## Funciones
+
+- **Mercado** con búsqueda, categorías, rareza, colección, exterior, rango de precios, orden y detalle de cada skin.
+- **Acceso** con login, registro y validación por campo. En modo conectado se usa la cuenta de la web y la sesión JWT.
+- **Carrito** con cantidades, total y controles de saldo y stock. Las compras se guardan en Room en la demo y en MySQL en el modo conectado.
+- **Inventario y Compras** con las skins adquiridas y el historial de pedidos de la cuenta.
+- **Perfil** con saldo virtual, moneda USD/CLP y ajustes.
+- **Administración** con resumen de ventas, stock por categoría, skins más vendidas, pedidos recientes y CRUD de productos y usuarios.
+
+Conversión académica: 1 USD = 950 CLP. No se consulta una cotización real. Los precios internos y operaciones usan USD y BigDecimal.
+
+## Estructura
+
+```text
+app/src/main/java/cl/skinmarket/app/
+  data/
+    auth/          Repositorio de acceso e interfaz de sesión
+    local/         Room y sesión cifrada del modo conectado
+    model/         Productos, usuario, carrito, pedidos y estados
+    remote/        Retrofit, DTO HTTP, cookies y renovación JWT
+    repository/    Repositorios de mercado y datos locales
+  di/              AppContainer e inyección manual
+  ui/
+    auth/          Login y AuthViewModel
+    registro/      Registro de cliente
+    home/          Mercado, filtros y HomeViewModel
+    detalle/       Detalle de skin y DetailViewModel
+    carrito/       Carrito y confirmación
+    inventario/    Inventario e historial de compras
+    perfil/        Saldo, ajustes de cuenta y conexión
+    admin/         Panel administrativo y AdminViewModel
+    navigation/    NavHost y barra inferior
+    components/    Componentes reutilizables
+    theme/         Material 3 y colores SkinMarket
+  util/            Validaciones, filtros, moneda y totales
+```
+
+`MarketViewModel` comparte el estado del mercado y las preferencias con las pantallas. Los ViewModel de formularios y detalle gestionan su estado específico. La UI envía acciones; los repositorios realizan las operaciones y el servidor decide permisos, saldo y stock.
+
+## Seguridad y datos
+
+En modo conectado, el JWT de acceso vive en memoria. La cookie de renovación se cifra con AES/GCM y una clave de Android Keystore. Spring Security comprueba la autorización y MySQL conserva el saldo y las compras.
+
+## Pruebas
+
+```powershell
+.\gradlew.bat testDebugUnitTest
+.\gradlew.bat connectedDebugAndroidTest
+.\gradlew.bat lintDebug
+```
+
+Las pruebas unitarias verifican validaciones, filtros, dinero, roles, renovación, repositorios y ViewModel. Las pruebas instrumentadas comprueban Room, cifrado y componentes Compose. `DemoJourneyTest` comprueba los roles y el flujo de compra sin conexión. `BackendJourneyTest` requiere el backend activo. Los resultados están en `docs/Pruebas.md`.
+
+## Referencia y alcance
+
+Las pantallas corresponden a los flujos de SkinMarket web adaptados a la navegación móvil. El mapa de pantallas y datos está en `docs/Arquitectura.md`.
+
+Recursos Counter-Strike servidos por el backend del proyecto, con datos del catálogo de [ByMykel/CSGO-API](https://github.com/ByMykel/CSGO-API). Proyecto académico sin afiliación con Valve. No conecta inventarios Steam, pagos bancarios ni intercambios reales. El despliegue público del backend se realizará posteriormente.
