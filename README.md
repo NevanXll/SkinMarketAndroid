@@ -1,8 +1,10 @@
 # SkinMarket Pro Android
 
+Aplicación Android nativa para explorar un catálogo de skins de Counter-Strike 2, simular compras y administrar productos y usuarios. Está desarrollada con Kotlin, Jetpack Compose y Material 3, con arquitectura MVVM, StateFlow, Room y Retrofit.
+
 ## Demo sin servidor (modo predeterminado)
 
-Ejecuta el proyecto en Android Studio o instala el APK de la carpeta local `entrega` si tienes el paquete de evaluación. La app funciona sin Internet ni Docker. Incluye 24 skins e imágenes, registro e inicio de sesión local, carrito, compras, inventario y administración. Los cambios y la sesión se conservan en Room al cerrar la app.
+La demo funciona sin conexión. Incluye 24 skins con imágenes integradas, registro e inicio de sesión local, carrito, compras, inventario y administración. Room conserva los datos y la sesión al cerrar la app.
 
 | Rol | Correo | Contraseña |
 | --- | --- | --- |
@@ -11,7 +13,7 @@ Ejecuta el proyecto en Android Studio o instala el APK de la carpeta local `entr
 
 También puedes usar los botones Cliente demo y Admin demo en Acceso. Cada cuenta empieza con 12.500 USD virtuales. El cliente solo compra y consulta sus datos; ADMIN gestiona productos y usuarios. Las validaciones y permisos se aplican en DemoMarketRepository, además de la interfaz. Las contraseñas locales se guardan como hashes PBKDF2 con sal, sin guardar el texto original. Usar únicamente datos de prueba.
 
-Aplicación Android nativa de SkinMarket con Kotlin, Jetpack Compose, Material 3, MVVM, StateFlow, Room y Retrofit. El modo demo tiene sus propias cuentas y compras. Desde Perfil > Ajustes avanzados puedes activar la conexión al backend Spring Boot y MySQL de la web. Las 24 skins de la demo incluyen sus imágenes.
+Desde **Perfil → Ajustes avanzados** puedes conectar la app al backend Spring Boot y MySQL de SkinMarket. La demo conserva sus propias cuentas y compras.
 
 ## Abrir y ejecutar
 
@@ -39,7 +41,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Para el modo conectado, inicia el backend de SkinMarket con `docker compose up -d`. En Perfil > Ajustes avanzados configura `http://10.0.2.2:8080/api/v1/` en un emulador, o `http://127.0.0.1:8080/api/v1/` en un teléfono después de ejecutar `adb reverse tcp:8080 tcp:8080`. La compilación release exige HTTPS. Cambiar de modo descarta la sesión.
 
-## APK firmado para la evaluación
+## Firma del APK de lanzamiento
 
 En Android Studio puedes usar **Build → Generate Signed Bundle / APK**, escoger **APK**, seleccionar el almacén de claves y su alias, y elegir **release**.
 
@@ -68,7 +70,7 @@ Usa el `apksigner` incluido en Android SDK Build Tools. Guarda el keystore y sus
 - **Perfil** con saldo virtual, moneda USD/CLP y ajustes.
 - **Administración** con resumen de ventas, stock por categoría, skins más vendidas, pedidos recientes y CRUD de productos y usuarios.
 
-Conversión académica: 1 USD = 950 CLP. No se consulta una cotización real. Los precios internos y operaciones usan USD y BigDecimal.
+La app muestra precios en USD y CLP con una tasa fija de 950 CLP por USD. Los importes internos se calculan en USD con `BigDecimal`.
 
 ## Estructura
 
@@ -116,4 +118,4 @@ Las pruebas unitarias verifican validaciones, filtros, dinero, roles, renovació
 
 Las pantallas corresponden a los flujos de SkinMarket web adaptados a la navegación móvil. El mapa de pantallas y datos está en `docs/Arquitectura.md`.
 
-Recursos Counter-Strike servidos por el backend del proyecto, con datos del catálogo de [ByMykel/CSGO-API](https://github.com/ByMykel/CSGO-API). Proyecto académico sin afiliación con Valve. No conecta inventarios Steam, pagos bancarios ni intercambios reales. El despliegue público del backend se realizará posteriormente.
+SkinMarket es un proyecto independiente de Valve. Las compras usan saldo virtual. Los datos del catálogo provienen de [ByMykel/CSGO-API](https://github.com/ByMykel/CSGO-API).
