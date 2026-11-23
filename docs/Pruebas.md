@@ -1,5 +1,11 @@
 # Verificación de SkinMarket Android
 
+## Firma de lanzamiento
+
+`assembleRelease` generó el APK con la clave de lanzamiento de SkinMarket Pro. `apksigner verify --verbose --print-certs` confirmó la firma v2 y el certificado `CN=SkinMarket Pro, O=SkinMarket Pro, C=CL`. Se instaló el APK en el emulador y se verificaron el catálogo de 24 skins y el acceso como cliente demo con Wi-Fi y datos móviles desactivados.
+
+La carpeta local de entrega incluye `SkinMarket-Android-release.apk` y el informe `Verificacion-firma-release.txt`.
+
 ## Resultados del 23 de noviembre de 2026
 
 | Verificación | Resultado |

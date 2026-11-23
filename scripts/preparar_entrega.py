@@ -20,7 +20,7 @@ shots=root/'docs/capturas';shots.mkdir(parents=True,exist_ok=True)
 for p in (root/'app/build/outputs/connected_android_test_additional_output').rglob('*.png'):
     if not p.name.startswith('debug-'):shutil.copy2(p,shots/p.name)
 excluded={'.git','.gradle','.kotlin','.idea','build','tmp','entrega'}
-files=[p for p in root.rglob('*') if p.is_file() and not any(part in excluded for part in p.relative_to(root).parts) and p.name!='local.properties' and p.suffix not in {'.log','.jks','.keystore'}]
+files=[p for p in root.rglob('*') if p.is_file() and not any(part in excluded for part in p.relative_to(root).parts) and p.name!='local.properties' and p.suffix.lower() not in {'.log','.jks','.keystore','.p12','.pfx'}]
 archive=out/'SkinMarketAndroid-Codigo.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for p in sorted(files):

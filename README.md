@@ -39,6 +39,26 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Para el modo conectado, inicia el backend de SkinMarket con `docker compose up -d`. En Perfil > Ajustes avanzados configura `http://10.0.2.2:8080/api/v1/` en un emulador, o `http://127.0.0.1:8080/api/v1/` en un teléfono después de ejecutar `adb reverse tcp:8080 tcp:8080`. La compilación release exige HTTPS. Cambiar de modo descarta la sesión.
 
+## APK firmado para la evaluación
+
+En Android Studio puedes usar **Build → Generate Signed Bundle / APK**, escoger **APK**, seleccionar el almacén de claves y su alias, y elegir **release**.
+
+Para firmar con Gradle, configura estas variables de entorno en la sesión que ejecuta la compilación.
+
+| Variable | Valor |
+| --- | --- |
+| `SKINMARKET_RELEASE_STORE_FILE` | Ruta de tu keystore |
+| `SKINMARKET_RELEASE_STORE_PASSWORD` | Contraseña del keystore |
+| `SKINMARKET_RELEASE_KEY_ALIAS` | Alias de la clave de lanzamiento |
+| `SKINMARKET_RELEASE_KEY_PASSWORD` | Contraseña de la clave |
+
+```powershell
+.\gradlew.bat :app:assembleRelease
+apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
+```
+
+Usa el `apksigner` incluido en Android SDK Build Tools. Guarda el keystore y sus contraseñas fuera del repositorio. Android requiere la misma clave para instalar una actualización sobre un APK existente.
+
 ## Funciones
 
 - **Mercado** con búsqueda, categorías, rareza, colección, exterior, rango de precios, orden y detalle de cada skin.
