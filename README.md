@@ -1,6 +1,14 @@
 # SkinMarket Pro Android
 
+<img src="docs/skinmarket-icon.svg" alt="Ícono de SkinMarket Pro" width="96">
+
 Aplicación Android nativa para explorar un catálogo de skins de Counter-Strike 2, simular compras y administrar productos y usuarios. Está desarrollada con Kotlin, Jetpack Compose y Material 3, con arquitectura MVVM, StateFlow, Room y Retrofit.
+
+## Descargar la aplicación
+
+[Descargar APK firmado de SkinMarket Pro 1.0.0](https://github.com/NevanXll/SkinMarketAndroid/releases/download/v1.0.0/SkinMarket-Android-release.apk)
+
+El APK requiere Android 8.0 o posterior. La app inicia en modo demo y funciona sin conexión. La descarga está disponible para quienes tienen acceso al repositorio.
 
 ## Demo sin servidor (modo predeterminado)
 
