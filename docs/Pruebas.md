@@ -43,8 +43,8 @@ DemoJourneyTest recorre el mercado y los filtros del catálogo local. Inicia ses
 .\gradlew.bat lintDebug
 ```
 
-Las pruebas de dispositivo requieren un emulador o teléfono. La prueba del modo conectado requiere también la API activa. Los informes HTML se generan en app/build/reports y se copian a docs/informes. El script scripts/preparar_entrega.py exporta las capturas a docs/capturas.
+Las pruebas de dispositivo requieren un emulador o teléfono. La prueba del modo conectado requiere también la API activa. Gradle genera los informes HTML en `app/build/reports`. Las capturas de la app están en `docs/capturas`.
 
 ## Alcance
 
-Se probó en un emulador API 35; el mínimo declarado es API 26. No se ha probado una matriz de teléfonos físicos ni se ha publicado en Google Play. El APK entregado es debug, firmado con el certificado de desarrollo de Android. La conexión pública HTTPS se configurará cuando se despliegue el backend.
+Se probó en un emulador API 35; el mínimo declarado es API 26. No se ha probado una matriz de teléfonos físicos ni se ha publicado en Google Play. El APK firmado de lanzamiento está disponible en [GitHub Releases](https://github.com/NevanXll/SkinMarketAndroid/releases/tag/v1.0.0).
